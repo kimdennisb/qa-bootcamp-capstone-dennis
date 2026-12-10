@@ -59,7 +59,7 @@ Risk 9 now says "about 2 seconds" instead of "slow", because the product owner s
 | ID | Risk | Scenario | Type | Steps | Expected result | Source | UI/API | Automate? |
 |---|---|---|---|---|---|---|---|---|
 | S01 | 1 | Filter by category | Positive | Get a subcategory id from `GET /categories/tree`, then `GET /products?by_category=<id>` | At least one product, and every product's `category.id` is that id | Brief: narrow results by category; API docs: `by_category` | API | Yes |
-| S02 | 1 | Filter by price range | Positive | `GET /products?between=price,10,30`, every page | Every price is between 10 and 30 | Brief: narrow results by price range; API docs: `between` | API | Yes |
+| S02 | 1 | Filter by price range | Positive | `GET /products?between=price,,<P-10>,<P+10>`, every page |  Every price is inside that range | Brief: narrow results by price range; API docs: `between` | API | Yes |
 | S03 | 1 | Product priced exactly on the edge | Boundary | Take a real product's price P from the API, then call `between=price,P,<P+10>` and `between=price,<P-10>,P` | That product is in both results | Product owner's answers | API | Yes |
 | S04 | 1 | Price range with no products | Negative | Find the highest price with `sort=price,desc`, then call `between` with a range above it | `total` is 0, `data` is empty, no error | Product owner's answers | API | Yes |
 | S05 | 2 | Search plus category filter | Positive | Search "hammer" in the UI, then tick the subcategory of one of the results | Every result has "hammer" in its name and is in that subcategory | Brief: results are accurate; Product owner's answers | UI | Yes |
