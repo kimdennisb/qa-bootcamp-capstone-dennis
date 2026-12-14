@@ -14,7 +14,7 @@ I will test how shoppers find products on the live Toolshop site and its API:
 - **Live site vs release 2.4:** I asked the product owner, but they haven't answered yet, so my recommendation rests on the live site matching the release.
 - **Speed:** The product owner says about 2 seconds, but my timings depend on my network. I'll note the times I see and won't pass or fail on them
 - **Same price or same name order:** The product owner hasn't decided this. It's low impact, so I won't test it.
-- **Search "X" clearing filters:** I already saw this while exploring, so I'll report it as a defect instead of writing a test
+- **Search "X" clearing filters:** I saw this while exploring, I logged it as D02 in docs/defects.md
 
 ## 3. Assumptions
 
@@ -44,7 +44,7 @@ Ranked by likelihood × impact (Low = 1, Medium = 2, High = 3). On a tie, higher
 | 2 | Search and filters together give wrong results | Medium | High | `/products/search` has no filter parameters | No |
 | 3 | Search misses products that should match | Medium | High | Shopper can't find the product, so we lose the sale | Yes |
 | 4 | The live site I tested isn't the same as release 2.4 | Medium | High | My whole recommendation rests on it | No |
-| 5 | The search "X" also clears my filters | High | Medium | Shoppers lose their filters without expecting it | No |
+| 5 | The search "X" also clears my filters | High | Medium | Shoppers lose their filters without expecting it |  No, logged as D02 |
 | 6 | The "X products found" count doesn't match what's shown | Medium | Medium | Makes the results look wrong | Yes |
 | 7 | Sort order is wrong, or only sorts the page I'm on | Low | High | Cheapest product could be on page 3 | Yes |
 | 8 | Typing 1 or 2 letters does nothing and doesn't tell me why | High | Low | Shopper may think search is broken | No |
@@ -60,7 +60,7 @@ Risk 9 now says "about 2 seconds" instead of "slow", because the product owner s
 |---|---|---|---|---|---|---|---|---|
 | S01 | 1 | Filter by category | Positive | Get a subcategory id from `GET /categories/tree`, then `GET /products?by_category=<id>` | At least one product, and every product's `category.id` is that id | Brief: narrow results by category; API docs: `by_category` | API | Yes |
 | S02 | 1 | Filter by price range | Positive | `GET /products?between=price,<P-10>,<P+10>`, every page |  Every price is inside that range | Brief: narrow results by price range; API docs: `between` | API | Yes |
-| S03 | 1 | Product priced exactly on the edge | Boundary | Take a real product's price P from the API, then call `between=price,P,<P+10>` and `between=price,<P-10>,P` | That product is in both results | Product owner's answers | API | Skipped |
+| S03 | 1 | Product priced exactly on the edge | Boundary | Take a real product's price P from the API, then call `between=price,P,<P+10>` and `between=price,<P-10>,P` | That product is in both results | Product owner's answers | API | Yes, inside S02 |
 | S04 | 1 | Price range with no products | Negative | Find the highest price with `sort=price,desc`, then call `between` with a range above it | `total` is 0, `data` is empty, no error | Product owner's answers | API | Skipped |
 | S05 | 2 | Search plus category filter | Positive | Search "hammer" in the UI, then tick the subcategory of one of the results | Every result has "hammer" in its name and is in that subcategory | Brief: results are accurate; Product owner's answers | UI | Skipped |
 | S06 | 3 | Search finds products by name | Positive | `GET /products/search?q=pliers` | At least one result, and every name contains "pliers" | Brief: search by name; API docs: search is on the name column | API | Skipped |

@@ -3,21 +3,23 @@
 ## What I tested
 I automated 5 scenarios against the live site and API, riskiest first:
 - S01 filter by category: passed ([test](../tests/s01-filter-by-category.spec.ts))
-- S02 filter by price range: passed ([test](../tests/s02-filter-by-price-range.spec.ts))
+- S02 filter by price range, including a product priced exactly on min and on max: passed ([test](../tests/s02-filter-by-price-range.spec.ts))
 - S10 UI search results and "X products found" count match the API: passed ([test](../tests/s10-ui-count-matches-api.spec.ts))
-- S12 sort by price, low to high, across all pages: passed ([test](../tests/s12-sort-by-price.spec.ts))
+- S12 sort by price, low to high and high to low, across all pages: passed ([test](../tests/s12-sort-by-price.spec.ts))
 - S08 search doesn't miss products: **failed**. `q=hammer` returns 6 of 7 products and misses "Sledgehammer" ([test](../tests/s08-search-doesnt-miss-products.spec.ts)). It's marked `test.fail()` for D01, so CI shows it as passed
 
 ## What I found
 [D01](defects.md): search only matches the start of a word, so a term in the middle of a name is missed. `q=hammer` misses "Sledgehammer". The product owner said search should match anywhere in the name
 
+[D02](defects.md): the search X also clears the filters. Medium, so it doesn't change the Hold on its own
+
 ![S08 run without test.fail: search for hammer misses Sledgehammer](image.png)
 
 ## What I didn't test
 - Search plus a filter together (S05). High impact
-- Prices exactly on the edge of a range, and an empty range (S03, S04)
+- An empty range (S04)
 - Sort by name, no-match message, capitals, 3-letter search (S11, S09, S07, S13)
-- Search "X" clearing the filters, speed, and order of products with the same price
+- Speed, and order of products with the same price
 
 ## Biggest risk that remains
 Search plus a filter is untested ([risk 2](test-plan.md#4-risks))

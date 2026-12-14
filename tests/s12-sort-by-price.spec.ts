@@ -1,9 +1,9 @@
 import test, { expect } from "@playwright/test"
 
 const API = "https://api.practicesoftwaretesting.com"
-const direction = "asc" //desc
+const directions = ["asc", "desc"]
 
-
+for (const direction of directions) {
     test(`S12 sort by price ${direction} keeps the order across all pages`, async ({ request }) => {
         const response = await request.get(`${API}/products?sort=price,${direction}`);
         expect(response.ok()).toBeTruthy();
@@ -38,3 +38,4 @@ const direction = "asc" //desc
             }
         }
     })
+}
